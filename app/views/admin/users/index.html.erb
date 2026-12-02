@@ -1,0 +1,21 @@
+<div class="container page">
+  <h1>Користувачі</h1>
+  <%= link_to "+ Додати адміністратора", new_admin_user_path, class: "btn btn-primary" %>
+
+  <table class="specs">
+    <tr><th>Ім'я</th><th>Email</th><th>Роль</th><th></th></tr>
+    <% @users.each do |user| %>
+      <tr>
+        <td><%= user.name %></td>
+        <td><%= user.email %></td>
+        <td><%= user.admin? ? "Адміністратор" : "Покупець" %></td>
+        <td>
+          <% unless user == current_user %>
+            <%= button_to (user.admin? ? "Зробити покупцем" : "Зробити адміном"),
+                  admin_user_path(user), method: :patch, class: "btn btn-outline btn-sm" %>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </table>
+</div>

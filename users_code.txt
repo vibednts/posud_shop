@@ -1,0 +1,45 @@
+==> config/routes.rb <==
+Rails.application.routes.draw do
+  devise_for :users
+  root "home#index"
+
+  # Перевірка стану для хостингу (Render, Kamal): 200, якщо застосунок запустився
+  get "up", to: "rails/health#show", as: :rails_health_check
+  resources :products, only: %i[index show] do
+    resources :reviews, only: %i[create destroy]
+  end
+  resource :cart, only: :show
+  resources :cart_items, only: %i[create update destroy]
+
+  get  "contacts", to: "contact_messages#new", as: :contacts
+  post "contacts", to: "contact_messages#create"
+  namespace :admin do
+    root "dashboard#index"
+    resources :products, except: :show
+    resources :categories, except: :show
+    resources :orders, only: %i[index show update]
+    resources :contact_messages, only: %i[index show destroy]
+  end
+  resources :orders, only: %i[index new create show] do
+    resource :payment, only: %i[new create]
+  end
+  get "delivery",      to: "pages#delivery", as: :delivery
+  get "warranty",      to: "pages#warranty", as: :warranty
+  get "how-to-choose", to: "pages#guide",    as: :guide
+  match "*path", to: "errors#not_found", via: :all,
+     constraints: ->(req) { !req.path.start_with?("/rails/") }
+end
+
+==> app/models/user.rb <==
+class User < ApplicationRecord
+  # Include default devise modules. Others available are:
+  # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
+  has_one :cart, dependent: :destroy
+  has_many :orders, dependent: :destroy
+  has_many :reviews, dependent: :destroy
+  validates :name, presence: true, length: { maximum: 80 }
+  validates :phone, format: { with: /\A\+?\d[\d\s\-()]{8,17}\z/, message: "має неправильний формат" }, allow_blank: true
+  devise :database_authenticatable, :registerable,
+         :recoverable, :rememberable, :validatable
+  has_many :reviews, dependent: :destroy
+end

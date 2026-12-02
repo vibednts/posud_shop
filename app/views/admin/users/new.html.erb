@@ -1,0 +1,23 @@
+<div class="container page">
+  <h1>Новий адміністратор</h1>
+  <%= form_with model: [:admin, @user], class: "panel admin-form" do |f| %>
+    <% if @user.errors.any? %>
+      <div class="flash flash-err">
+        <ul class="err-list">
+          <% @user.errors.full_messages.each do |msg| %><li><%= msg %></li><% end %>
+        </ul>
+      </div>
+    <% end %>
+    <div class="form-grid">
+      <label class="field">Ім'я <%= f.text_field :name %></label>
+      <label class="field">Email <%= f.email_field :email %></label>
+      <label class="field">Телефон <%= f.text_field :phone %></label>
+      <label class="field">Пароль <%= f.password_field :password %></label>
+      <label class="field">Повтор пароля <%= f.password_field :password_confirmation %></label>
+    </div>
+    <div class="form-actions">
+      <%= f.submit "Створити", class: "btn btn-primary btn-lg" %>
+      <%= link_to "Скасувати", admin_users_path, class: "btn btn-ghost btn-lg" %>
+    </div>
+  <% end %>
+</div>

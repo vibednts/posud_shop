@@ -14,6 +14,7 @@ Rails.application.routes.draw do
   post "contacts", to: "contact_messages#create"
   namespace :admin do
     root "dashboard#index"
+    resources :users, only: %i[index new create update]
     resources :products, except: :show
     resources :categories, except: :show
     resources :orders, only: %i[index show update]
