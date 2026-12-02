@@ -32,7 +32,11 @@
 	<%= link_to "Контакти", contacts_path, class: "nav-link" %>
         </nav>
 
-       <div class="header-actions">
+             <div class="header-actions">
+       <%= form_with url: currency_path, method: :patch, class: "currency-switch" do %>
+         <%= select_tag :code, options_for_select(ApplicationHelper::CURRENCIES, current_currency), "aria-label": "Валюта" %>
+         <%= submit_tag "OK", class: "btn btn-sm btn-outline" %>
+       <% end %>
        <%= link_to cart_path, class: "btn btn-outline cart-link" do %>
   Кошик <span class="cart-badge"><%= cart_count %></span>
 <% end %>
@@ -81,6 +85,14 @@
       <a href="mailto:info@dishshop.ua">info@dishshop.ua</a>
     </div>
   </div>
+ <% if current_currency != "UAH" && PrivatbankRates.date %>
+    <div class="container">
+      <p class="muted">
+        Ціни в іншій валюті орієнтовні: курс ПриватБанку на <%= PrivatbankRates.date.strftime("%d.%m.%Y") %>
+        (для CAD — курс НБУ). Оплата та замовлення — у гривнях.
+      </p>
+    </div>
+  <% end %>
   <div class="container footer-bottom">© <%= Time.current.year %> DishShop. Усі права захищено.</div>
 </footer>
   </body>

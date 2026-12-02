@@ -494,4 +494,5 @@ a.feature { display: block; color: inherit; }
 @media (max-width: 560px) {
   .features, .footer-grid { grid-template-columns: 1fr; }
 }
-
+.currency-switch { display: flex; gap: 4px; align-items: center; margin: 0; }
+.currency-switch select { padding: 6px 8px; border-radius: 8px; }

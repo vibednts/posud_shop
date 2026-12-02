@@ -10,6 +10,7 @@ Rails.application.routes.draw do
   resource :cart, only: :show
   resources :cart_items, only: %i[create update destroy]
 
+  patch "currency", to: "currencies#update", as: :currency
   get  "contacts", to: "contact_messages#new", as: :contacts
   post "contacts", to: "contact_messages#create"
   namespace :admin do
