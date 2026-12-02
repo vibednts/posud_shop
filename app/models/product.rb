@@ -4,23 +4,29 @@ class Product < ApplicationRecord
   has_many :cart_items, dependent: :destroy
   has_one_attached :image
   has_many :reviews, dependent: :destroy
+
   ENERGY_CLASSES = %w[A B C D E F G].freeze
   WIDTHS = [ 45, 60 ].freeze
 
-  enum :installation, { built_in: "built_in", freestanding: "freestanding" }, validate: true
+  enum :installation, { built_in: "built_in", freestanding: "freestanding" }, validate: { allow_nil: true }
 
   INSTALLATION_LABELS = { "built_in" => "Вбудована", "freestanding" => "Окремостояча" }.freeze
 
-  validates :name, :brand, presence: true
+  # порожній рядок з форми зберігаємо як NULL
+  normalizes :brand, :energy_class, with: ->(value) { value.presence }
+
+  validates :name, presence: true
   validates :price, numericality: { greater_than: 0 }
-  validate :acceptable_image
   validates :stock, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
-  validates :width_cm, inclusion: { in: WIDTHS }
-  validates :energy_class, inclusion: { in: ENERGY_CLASSES }
-  validates :capacity_sets, :programs_count,
-            numericality: { only_integer: true, greater_than: 0 }
-  validates :noise_db, numericality: { only_integer: true, in: 30..70 }
-  validates :warranty_months, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
+  validate :acceptable_image
+
+  # характеристики посудомийних машин — необов'язкові
+  validates :width_cm,        inclusion: { in: WIDTHS },                      allow_nil: true
+  validates :energy_class,    inclusion: { in: ENERGY_CLASSES },              allow_nil: true
+  validates :noise_db,        numericality: { in: 30..70 },                   allow_nil: true
+  validates :capacity_sets,   numericality: { greater_than: 0 },              allow_nil: true
+  validates :programs_count,  numericality: { greater_than: 0 },              allow_nil: true
+  validates :warranty_months, numericality: { greater_than_or_equal_to: 0 },  allow_nil: true
 
   def in_stock? = stock.to_i.positive?
 

@@ -11,12 +11,17 @@
     <% if product.reviews_count > 0 %>
   <div class="rating-line"><span class="stars"><%= rating_stars(product.average_rating) %></span> <%= product.average_rating %> (<%= product.reviews_count %>)</div>
 <% end %>
-    <ul class="card-specs">
-      <li><%= product.width_cm %> см</li>
-      <li><%= product.capacity_sets %> комплектів</li>
-      <li>клас <%= product.energy_class %></li>
-      <li><%= product.noise_db %> дБ</li>
-    </ul>
+        <% chips = [
+         (product.width_cm ? "#{product.width_cm} см" : nil),
+         (product.capacity_sets ? "#{product.capacity_sets} комплектів" : nil),
+         (product.energy_class.present? ? "клас #{product.energy_class}" : nil),
+         (product.noise_db ? "#{product.noise_db} дБ" : nil)
+       ].compact %>
+    <% if chips.any? %>
+      <ul class="card-specs">
+        <% chips.each do |chip| %><li><%= chip %></li><% end %>
+      </ul>
+    <% end %>
     <div class="card-bottom">
       <strong class="price"><%= format_price(product.price) %></strong>
       <%= link_to "Детальніше", product_path(product), class: "btn btn-outline btn-sm" %>

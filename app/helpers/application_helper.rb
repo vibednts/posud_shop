@@ -8,7 +8,13 @@ module ApplicationHelper
     if product.image.attached?
       image_tag product.image, alt: product.name, loading: "lazy"
     else
-      content_tag(:span, product.brand, class: "no-photo")
+      def product_picture(product)
+  if product.image.attached?
+    image_tag product.image, alt: product.name, loading: "lazy"
+  else
+    content_tag(:span, product.brand.presence || product.name, class: "no-photo")
+  end
+end
     end
   end
 

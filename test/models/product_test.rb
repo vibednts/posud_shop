@@ -7,12 +7,11 @@ class ProductTest < ActiveSupport::TestCase
     assert @product.valid?
   end
 
-  test "назва та бренд обов'язкові" do
-    @product.name = ""
-    @product.brand = ""
-    assert_not @product.valid?
-    assert @product.errors.key?(:name)
-    assert @product.errors.key?(:brand)
+    test "назва обов'язкова, бренд необов'язковий" do
+    product = Product.new
+    product.valid?
+    assert product.errors.key?(:name)
+    assert_not product.errors.key?(:brand)
   end
 
   test "ціна має бути більшою за нуль" do
@@ -79,4 +78,9 @@ class ProductTest < ActiveSupport::TestCase
     assert_no_difference("Product.count") { @product.destroy }
     assert @product.errors.any?
   end
+
+test "товар без бренду й характеристик посудомийки валідний" do
+  product = Product.new(name: "Піца Маргарита", price: 200, stock: 20, category: Category.first)
+  assert product.valid?, product.errors.full_messages.to_sentence
+end
 end

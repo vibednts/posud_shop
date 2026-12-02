@@ -1,7 +1,7 @@
 class ProductsController < ApplicationController
   def index
     @categories = Category.order(:name)
-    @brands = Product.distinct.order(:brand).pluck(:brand)
+@brands = Product.where.not(brand: [ nil, "" ]).distinct.order(:brand).pluck(:brand)
     @category = Category.find_by(slug: params[:category])
 
     scope = Product.includes(:category).with_attached_image

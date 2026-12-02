@@ -18,18 +18,26 @@
     </div>
   </div>
 
-  <h2>Характеристики</h2>
-  <table class="specs">
-    <tr><th>Бренд</th><td><%= @product.brand %></td></tr>
-    <tr><th>Ширина</th><td><%= @product.width_cm %> см</td></tr>
-    <tr><th>Встановлення</th><td><%= @product.built_in? ? "Вбудована" : "Окремостояча" %></td></tr>
-    <tr><th>Місткість</th><td><%= @product.capacity_sets %> комплектів</td></tr>
-    <tr><th>Клас енергоефективності</th><td><%= @product.energy_class %></td></tr>
-    <tr><th>Рівень шуму</th><td><%= @product.noise_db %> дБ</td></tr>
-    <tr><th>Програм миття</th><td><%= @product.programs_count %></td></tr>
-    <tr><th>Гарантія</th><td><%= @product.warranty_months %> міс.</td></tr>
-  </table>
-  
+  <% specs = [
+       ["Бренд", @product.brand.presence],
+       ["Ширина", (@product.width_cm ? "#{@product.width_cm} см" : nil)],
+       ["Встановлення", Product::INSTALLATION_LABELS[@product.installation]],
+       ["Місткість", (@product.capacity_sets ? "#{@product.capacity_sets} комплектів" : nil)],
+       ["Клас енергоефективності", @product.energy_class.presence],
+       ["Рівень шуму", (@product.noise_db ? "#{@product.noise_db} дБ" : nil)],
+       ["Програм миття", @product.programs_count],
+       ["Гарантія", (@product.warranty_months ? "#{@product.warranty_months} міс." : nil)]
+     ].reject { |_, value| value.blank? } %>
+
+  <% if specs.any? %>
+    <h2>Характеристики</h2>
+    <table class="specs">
+      <% specs.each do |label, value| %>
+        <tr><th><%= label %></th><td><%= value %></td></tr>
+      <% end %>
+    </table>
+  <% end %>  
+
   <% reviews = @product.reviews.includes(:user).order(created_at: :desc) %>
 
 <section id="reviews" class="reviews">

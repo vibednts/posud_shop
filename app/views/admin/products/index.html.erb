@@ -18,7 +18,7 @@
         <% @products.each do |p| %>
           <tr>
             <td class="thumb"><%= product_picture(p) %></td>
-            <td><b><%= p.name %></b><br><span class="muted-dark"><%= p.brand %></span></td>
+            <td><b><%= p.name %></b><% if p.brand.present? %><br><span class="muted-dark"><%= p.brand %></span><% end %></td>
             <td><%= p.category.name %></td>
             <td><%= format_price(p.price) %></td>
             <td><%= p.stock %></td>
