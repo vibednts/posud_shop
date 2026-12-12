@@ -70,7 +70,7 @@ gem "devise", "~> 5.0"
 gem "letter_opener", "~> 1.10", group: :development
 
 # Українські переклади стандартних повідомлень Rails і Devise
-gem "rails-i18n", "~> 8.0"
+gem "rails-i18n", "~> 8.1"
 gem "devise-i18n", "~> 1.13"
 
 gem "minitest-mock", ">= 5.27", group: :test
